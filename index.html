@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aaharly — Smart, Consistent Nutrition</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <i class="fa-solid fa-utensils" style="color: aliceblue;"></i>
+        </div>
+        <span class="nav-logo-text">Aaharly</span>
+      </a>
+      <div class="nav-links">
+        <a href="#plans">Meal Plans</a>
+        <a href="#how">How It Works</a>
+        <a href="#goals">Your Goals</a>
+        <a href="#track">Track Order</a>
+      </div>
+      <div class="nav-btns">
+        <button
+          class="btn btn-primary"
+          onclick="
+            document
+              .querySelector('#login')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          Log In
+        </button>
+      </div>
+      <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span></span> Smart Nutrition · Delivered Daily
+          </div>
+          <h1>Fuel Your Body with <em>Customized</em> Fitness Meals</h1>
+          <p>
+            Aaharly delivers personalized meal plans tailored to your fitness
+            goals — fresh, nutritious, and right to your door every morning.
+          </p>
+          <div class="hero-actions">
+            <button
+              class="btn btn-primary"
+              onclick="
+                document
+                  .querySelector('#login')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              Get Started
+            </button>
+            <button
+              class="btn btn-ghost"
+              onclick="
+                document
+                  .querySelector('#login')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              How It Works
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-phone-wrap">
+            <div class="hero-img-card">
+              <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80"
+                alt="Meal prep boxes"
+                style="height: 500px; object-fit: cover"
+              />
+            </div>
+            <div class="floating-chip chip1">
+              <div class="chip-icon"><i class="fa-solid fa-fire"></i></div>
+              <div>
+                <div class="chip-text">1800 kcal/day</div>
+                <div class="chip-sub">Lean Muscle Plan</div>
+              </div>
+            </div>
+            <div class="floating-chip chip2">
+              <div class="chip-icon"><i class="fa-solid fa-paper-plane"></i></div>
+              <div>
+                <div class="chip-text">Free Delivery</div>
+                <div class="chip-sub">7:00 – 8:30 AM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="hiw-bg" id="how">
+      <div class="section-inner">
+        <div class="section-label">Simple Process</div>
+        <h2 class="section-title">Three Steps to Better Nutrition</h2>
+        <p class="section-sub">
+          From setting your goals to getting meals delivered — we make healthy
+          eating effortless.
+        </p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <h3>Set Your Goals</h3>
+            <p>
+              Tell us about your fitness targets, body metrics, and activity
+              level. We use this to calculate your ideal calorie intake.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon"><i class="fa-solid fa-bowl-food"></i></div>
+            <h3>Choose a Plan</h3>
+            <p>
+              Browse our curated meal plans — from high protein to keto to
+              budget-friendly options. Subscribe for 4, 8, or 12 weeks.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon"><i class="fa-solid fa-paper-plane"></i></div>
+            <h3>Get Delivered Daily</h3>
+            <p>
+              Fresh meals land at your doorstep every morning between 6–8:30 AM
+              in eco-friendly, insulated packaging.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOAL QUIZ -->
+    <section id="goals">
+      <div class="section-inner">
+        <div class="section-label">Personalization</div>
+        <h2 class="section-title">Find Your Perfect Plan</h2>
+        <p class="section-sub">
+          Answer 3 quick questions and we'll match you with the ideal nutrition
+          plan.
+        </p>
+
+        <div class="quiz-wrap">
+          <div class="progress-bar">
+            <span id="pb1" class="active"></span>
+            <span id="pb2"></span>
+            <span id="pb3"></span>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="quiz-step active" id="qs1">
+            <div class="quiz-tag">Question 1 of 3</div>
+            <h3 class="quiz-q">What is your primary fitness goal?</h3>
+            <p class="quiz-hint">
+              Choose the path that best aligns with your current ambitions.
+              We'll tailor your nutrition accordingly.
+            </p>
+            <div class="option-list">
+              <div
+                class="option-item"
+                onclick="selectOption(this, 'goal', 'muscle')"
+              >
+                <div class="option-icon"><i class="fa-solid fa-fire"></i></div>
+                <div class="option-text">
+                  <strong>Muscle Gain</strong
+                  ><span>Build strength and increase mass</span>
+                </div>
+                <div class="radio-dot"></div>
+              </div>
+              <div
+                class="option-item"
+                onclick="selectOption(this, 'goal', 'fat')"
+              >
+                <div class="option-icon"><i class="fa-solid fa-fire"></i></div>
+                <div class="option-text">
+                  <strong>Fat Loss</strong
+                  ><span>Burn calories and tone your body</span>
+                </div>
+                <div class="radio-dot"></div>
+              </div>
+              <div
+                class="option-item"
+                onclick="selectOption(this, 'goal', 'lifestyle')"
+              >
+                <div class="option-icon"><i class="fa-solid fa-fire"></i></div>
+                <div class="option-text">
+                  <strong>Healthy Lifestyle</strong
+                  ><span>Maintain weight and eat balanced</span>
+                </div>
+                <div class="radio-dot"></div>
+              </div>
+            </div>
+            <div class="quiz-nav">
+              <button class="btn-quiz-next" onclick="nextStep(2)">
+                Continue
+              </button>
+            </div>
+            <div class="step-label">STEP 1 OF 3</div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="quiz-step" id="qs2">
+            <h3 class="quiz-q">Tell us about your body.</h3>
+            <p class="quiz-hint">
+              We use this data to calculate your BMR and suggested calorie
+              intake.
+            </p>
+            <div class="toggle-row" style="margin-bottom: 20px">
+              <button
+                class="toggle-btn active"
+                onclick="selectGender(this, 'male')"
+              >
+                Male
+              </button>
+              <button class="toggle-btn" onclick="selectGender(this, 'female')">
+                Female
+              </button>
+            </div>
+            <div class="body-grid">
+              <div class="input-group full">
+                <label>Age</label>
+                <input
+                  type="number"
+                  id="age-input"
+                  placeholder="25"
+                  min="15"
+                  max="80"
+                />
+              </div>
+              <div class="input-group">
+                <label>Current Weight (kg)</label>
+                <input
+                  type="number"
+                  id="weight-input"
+                  placeholder="70"
+                  min="30"
+                  max="200"
+                />
+              </div>
+              <div class="input-group">
+                <label>Height (cm)</label>
+                <input
+                  type="number"
+                  id="height-input"
+                  placeholder="175"
+                  min="120"
+                  max="250"
+                />
+              </div>
+            </div>
+            <div class="quiz-nav">
+              <button class="btn-quiz-back" onclick="nextStep(1)">Back</button>
+              <button class="btn-quiz-next" onclick="nextStep(3)">Next</button>
+            </div>
+            <div class="step-label">Step 2 of 3</div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="quiz-step" id="qs3">
+            <h3 class="quiz-q">How active are you?</h3>
+            <p class="quiz-hint">
+              This helps us calculate your daily calorie expenditure more
+              accurately for your plan.
+            </p>
+            <div class="option-list">
+              <div
+                class="option-item"
+                onclick="selectOption(this, 'activity', 'sedentary')"
+              >
+                <div class="option-icon"><i class="fa-solid fa-person-running"></i></div>
+                <div class="option-text">
+                  <strong>Sedentary</strong
+                  ><span>Little to no exercise, desk job</span>
+                </div>
+                <div class="radio-dot"></div>
+              </div>
+              <div
+                class="option-item"
+                onclick="selectOption(this, 'activity', 'light')"
+              >
+                <div class="option-icon"><i class="fa-solid fa-person-running"></i></div>
+                <div class="option-text">
+                  <strong>Lightly Active</strong
+                  ><span>Light exercise 1–3 days/week</span>
+                </div>
+                <div class="radio-dot"></div>
+              </div>
+              <div
+                class="option-item"
+                onclick="selectOption(this, 'activity', 'moderate')"
+              >
+                <div class="option-icon"><i class="fa-solid fa-person-running"></i></div>
+                <div class="option-text">
+                  <strong>Moderately Active</strong
+                  ><span>Moderate exercise 3–5 days/week</span>
+                </div>
+                <div class="radio-dot"></div>
+              </div>
+              <div
+                class="option-item"
+                onclick="selectOption(this, 'activity', 'high')"
+              >
+                <div class="option-icon"><i class="fa-solid fa-person-running"></i></div>
+                <div class="option-text">
+                  <strong>Highly Active</strong
+                  ><span>Hard exercise 6–7 days/week</span>
+                </div>
+                <div class="radio-dot"></div>
+              </div>
+            </div>
+            <div class="quiz-nav">
+              <button class="btn-quiz-back" onclick="nextStep(2)">Back</button>
+              <button class="btn-quiz-next" onclick="finishQuiz()">
+                See My Plan →
+              </button>
+            </div>
+            <div class="step-label">Step 3 of 3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEAL PLANS -->
+    <section class="plans-bg" id="plans">
+      <div class="section-inner">
+        <div class="section-label">Our Menu</div>
+        <h2 class="section-title">Meal Plans for Every Goal</h2>
+        <p class="section-sub">
+          Curated by nutritionists and fitness experts — every meal is
+          macro-balanced and freshly prepared.
+        </p>
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="filterPlans('all', this)">
+            All Plans
+          </button>
+          <button class="tab-btn" onclick="filterPlans('protein', this)">
+            High Protein
+          </button>
+          <button class="tab-btn" onclick="filterPlans('weight', this)">
+            Weight Loss
+          </button>
+          <button class="tab-btn" onclick="filterPlans('keto', this)">
+            Keto
+          </button>
+          <button class="tab-btn" onclick="filterPlans('budget', this)">
+            Budget Friendly
+          </button>
+        </div>
+        <div class="plans-grid" id="plans-grid"></div>
+      </div>
+    </section>
+
+    <!-- PLAN DETAILS MODAL -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" id="plan-modal">
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+        <div class="modal-img">
+          <img id="modal-img" src="" alt="" />
+          <div class="modal-img-badge" id="modal-badge">POPULAR CHOICE</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-title" id="modal-title"></div>
+          <div class="nutrition-grid">
+            <div class="nutrition-box">
+              <div class="label">Daily Calories</div>
+              <div class="value" id="modal-cals"></div>
+            </div>
+            <div class="nutrition-box">
+              <div class="label">Proteins</div>
+              <div class="value" id="modal-prot"></div>
+            </div>
+          </div>
+          <ul class="feature-list" id="modal-features"></ul>
+          <div class="duration-section">
+            <h4>Choose Duration <span>Save up to 15%</span></h4>
+            <div class="duration-pills" id="dur-pills">
+              <div class="dur-pill active" onclick="selectDur(this, 299)">
+                <div class="weeks">4 WEEKS</div>
+                <div class="price">₹299</div>
+              </div>
+              <div class="dur-pill" onclick="selectDur(this, 549)">
+                <div class="weeks">8 WEEKS</div>
+                <div class="price">₹549</div>
+              </div>
+              <div class="dur-pill" onclick="selectDur(this, 799)">
+                <div class="weeks">12 WEEKS</div>
+                <div class="price">₹799</div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div class="modal-total">
+              <div class="label">TOTAL PRICE</div>
+              <div class="amount" id="modal-total-price">₹299.00</div>
+            </div>
+            <button class="btn-subscribe" onclick="subscribe()">
+              Subscribe Now →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <section class="checkout-section" id="checkout">
+      <div class="section-inner">
+        <div class="section-label">Complete Order</div>
+        <h2 class="section-title">Checkout</h2>
+        <div class="checkout-grid">
+          <div class="checkout-col">
+            <div class="ch-card">
+              <div class="ch-card-title">
+                DELIVERY ADDRESS <a href="#">Edit</a>
+              </div>
+              <div class="address-box">
+                <div class="addr-icon"><i class="fa-solid fa-map-pin"></i></div>
+                <div class="addr-text">
+                  <strong>Home</strong>
+                  <span
+                    >123 Fitness Avenue, Muscle District<br />Building 4B, Apt
+                    201<br />Downtown Metropolis, 10001</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="ch-card">
+              <div class="ch-card-title">SELECT DELIVERY WINDOW</div>
+              <div class="time-slots">
+                <div class="time-slot active" onclick="selectSlot(this)">
+                  <strong>Morning</strong
+                  ><span class="sub">7:00 – 8:00 AM</span>
+                </div>
+                <div class="time-slot" onclick="selectSlot(this)">
+                  <strong>Morning</strong
+                  ><span class="sub">8:00 – 9:00 AM</span>
+                </div>
+                <div class="time-slot" onclick="selectSlot(this)">
+                  <strong>Morning</strong
+                  ><span class="sub">9:00 – 10:00 AM</span>
+                </div>
+              </div>
+            </div>
+            <div class="ch-card">
+              <div class="ch-card-title">PAYMENT METHOD</div>
+              <div class="payment-options">
+                <div class="pay-option active" onclick="selectPay(this)">
+                  <div class="pay-icon"><i class="fa-solid fa-credit-card"></i></div>
+                  <div class="pay-label">Credit / Debit Card</div>
+                  <div class="pay-radio"></div>
+                </div>
+                <div class="pay-option" onclick="selectPay(this)">
+                  <div class="pay-icon"><i class="fa-brands fa-apple"></i></div>
+                  <div class="pay-label">Apple Pay</div>
+                  <div class="pay-radio"></div>
+                </div>
+                <div class="pay-option" onclick="selectPay(this)">
+                  <div class="pay-icon"><i class="fa-brands fa-google-pay"></i></div>
+                  <div class="pay-label">UPI / GPay</div>
+                  <div class="pay-radio"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="checkout-col">
+            <div class="ch-card">
+              <div class="ch-card-title">ORDER SUMMARY</div>
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Lean Muscle Plan (28 Days)</span><span>₹499.00</span>
+                </div>
+                <div class="summary-row">
+                  <span>Personal Consultation</span><span>₹25.00</span>
+                </div>
+                <div class="summary-row">
+                  <span>Delivery Fee</span><span class="free">FREE</span>
+                </div>
+                <div class="summary-row total">
+                  <span>Total Amount</span><span class="price">₹524.00</span>
+                </div>
+              </div>
+              <button class="btn-pay" onclick="placeOrder()">PAY NOW</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK ORDER -->
+    <section class="track-section" id="track">
+      <div class="section-inner">
+        <div class="section-label">Live Tracking</div>
+        <h2 class="section-title" style="text-align: center">
+          Track Your Order
+        </h2>
+        <div class="track-inner">
+          <div class="success-circle">✓</div>
+          <div class="success-title">Success!</div>
+          <div class="success-sub">Order #AH-99281 Confirmed</div>
+          <div class="delivery-card">
+            <div class="delivery-title">Delivery Status</div>
+            <div class="track-steps">
+              <div class="track-step">
+                <div class="track-step-left">
+                  <div class="track-dot done">✓</div>
+                  <div class="track-line done"></div>
+                </div>
+                <div class="track-info">
+                  <strong>Order Placed</strong>
+                  <span>Today, 11:30 AM</span>
+                </div>
+              </div>
+              <div class="track-step">
+                <div class="track-step-left">
+                  <div class="track-dot active"></div>
+                  <div class="track-line"></div>
+                </div>
+                <div class="track-info active-step">
+                  <strong>Preparing Your Meal</strong>
+                  <span>Our chefs are crafting your Keto Pro plan</span>
+                </div>
+              </div>
+              <div class="track-step">
+                <div class="track-step-left">
+                  <div class="track-dot"></div>
+                  <div class="track-line"></div>
+                </div>
+                <div class="track-info" style="opacity: 0.5">
+                  <strong>Out for Delivery</strong>
+                  <span>Estimated 1:15 PM – 1:45 PM</span>
+                </div>
+              </div>
+              <div class="track-step">
+                <div class="track-step-left">
+                  <div class="track-dot"></div>
+                </div>
+                <div class="track-info" style="opacity: 0.5">
+                  <strong>Delivered</strong>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="subscription-card">
+            <div class="sub-label">
+              ACTIVE SUBSCRIPTION <span class="sub-badge">WEEKLY</span>
+            </div>
+            <div class="sub-name">Protein Rich</div>
+            <div class="sub-meta">
+              <div class="sub-meta-item">
+                <div class="key">CALORIES/DAY</div>
+                <div class="val">1,800 kcal</div>
+              </div>
+              <div class="sub-meta-item">
+                <div class="key">NEXT CYCLE</div>
+                <div class="val green">Oct 24, 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section class="login-section" id="login">
+      <div class="section-inner">
+        <div class="login-inner">
+          <div class="login-head">
+            <div class="section-label">Account</div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to continue your fitness journey.</p>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <input
+                type="email"
+                id="email-input"
+                placeholder="name@example.com"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-row">
+              <label>Password</label>
+              <a href="#" class="forgot">FORGOT PASSWORD?</a>
+            </div>
+            <div class="input-wrap">
+              <input type="password" id="pw-input" placeholder="••••••••" />
+              <button class="input-toggle" onclick="togglePw()"></button>
+            </div>
+          </div>
+          <button class="btn-login" onclick="login()">Log In</button>
+          <div class="or-row">Or continue with</div>
+          <div class="social-btns">
+            <button class="social-btn"><i class="fa-brands fa-google"></i> Google</button>
+            <button class="social-btn"><i class="fa-brands fa-apple"></i> Apple</button>
+          </div>
+          <div class="signup-link">
+            Don't have an account? <a href="#">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="display: inline-flex">
+            <div class="nav-logo-icon"><i class="fa-solid fa-utensils" style="color: aliceblue;"></i></div>
+            <span class="nav-logo-text">Aaharly</span>
+          </a>
+          <p>
+            Smart, consistent nutrition delivered fresh to your door every
+            morning. Personalized for your goals.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Plans</h5>
+          <ul>
+            <li><a href="#">High Protein</a></li>
+            <li><a href="#">Weight Loss</a></li>
+            <li><a href="#">Keto</a></li>
+            <li><a href="#">Budget Friendly</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Aaharly. All rights reserved.</p>
+        <p>By continuing, you agree to our Terms and Conditions of Service</p>
+      </div>
+    </footer>
+
+    <!-- BOTTOM NAV (mobile) -->
+    <div class="bottom-nav">
+      <a class="bn-item active" href="#"><span>🏠</span>Home</a>
+      <a class="bn-item" href="#plans"><span>🍴</span>Plans</a>
+      <a class="bn-item" href="#track"><span>📍</span>Orders</a>
+      <a class="bn-item" href="#login"><span>👤</span>Profile</a>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
